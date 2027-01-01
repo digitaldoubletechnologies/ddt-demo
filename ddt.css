@@ -252,3 +252,34 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
   .ddt-nav-links{gap:var(--space-sm)}
   .ddt-section{padding-left:var(--space-md);padding-right:var(--space-md)}
 }
+
+/* ---------------------------------------------------------------------------
+   SHARED TOP BAR (2027): logo, Platforms | Individuals, About, Contact,
+   theme, Let's Begin. Optional second row (.ddt-subbar) for page sections.
+   --------------------------------------------------------------------------- */
+nav.ddt-nav2{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0}
+.ddt-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px;padding:0 28px}
+.hn-left{display:flex;align-items:center;gap:22px;min-width:0}
+.ddt-bar .ddt-nav-logo{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:500;letter-spacing:.03em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.ddt-bar .ddt-nav-logo span{color:var(--sage)}
+.ddt-bar .ddt-nav-links{display:flex;align-items:center;gap:var(--space-md)}
+.ddt-bar .ddt-nav-links a{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;color:var(--ink-muted);text-decoration:none;transition:color .2s}
+.ddt-bar .ddt-nav-links a:hover{color:var(--sage)}
+.hn-seg{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--border);border-radius:100px;background:var(--warm)}
+.hn-seg a{font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:500;color:var(--ink-soft);text-decoration:none;padding:6px 14px;border-radius:100px;transition:background .2s,color .2s;white-space:nowrap}
+.hn-seg a:hover{background:var(--gold);color:#1A1915}
+.hn-seg a.on{background:var(--ink);color:var(--cream)}
+.ddt-bar .ddt-nav-links a.hn-begin{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:100px;padding:8px 20px;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.ddt-bar .ddt-nav-links a.hn-begin:hover,.ddt-bar .ddt-nav-links a.hn-begin.on{background:var(--gold);border-color:var(--gold);color:#1A1915}
+.ddt-subbar{display:flex;align-items:center;gap:6px;padding:8px 28px;border-top:1px solid var(--border);overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+.ddt-subbar::-webkit-scrollbar{display:none}
+@media(max-width:760px){
+  .ddt-bar{padding:0 14px;gap:10px}
+  .hn-left{gap:10px}
+  .ddt-bar .ddt-nav-logo{font-size:0}
+  .ddt-bar .ddt-nav-logo::before{content:'DDT';font-size:17px}
+  .ddt-bar .ddt-nav-links a:not(.hn-begin),.ddt-bar .ddt-theme-btn{display:none}
+  .hn-seg a{padding:6px 10px;font-size:12px}
+  .ddt-bar .ddt-nav-links a.hn-begin{padding:7px 14px;font-size:12px}
+  .ddt-subbar{padding:8px 14px}
+}

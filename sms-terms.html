@@ -26,13 +26,18 @@ footer a{color:var(--ink-muted);margin:0 12px;text-decoration:none}
 <script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
 </head>
 <body>
-<nav class="ddt-nav">
-  <a href="index.html" class="ddt-nav-logo">Digital Double <span>Technologies</span></a>
-  <div class="ddt-nav-links">
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="about.html#contact">Contact</a>
-    <button class="tbtn ddt-theme-btn" onclick="ddtTheme()" aria-label="Toggle dark mode"></button>
+<nav class="ddt-nav ddt-nav2">
+  <div class="ddt-bar">
+    <div class="hn-left">
+      <a href="index.html" class="ddt-nav-logo">Digital Double <span>Technologies</span></a>
+      <div class="hn-seg" aria-label="Who DDT is for"><a href="investor.html">Platforms</a><a href="performer.html">Individuals</a></div>
+    </div>
+    <div class="ddt-nav-links">
+      <a href="about.html">About</a>
+      <a href="about.html#contact">Contact</a>
+      <button class="tbtn ddt-theme-btn" onclick="ddtTheme()" aria-label="Toggle dark mode"></button>
+      <a href="begin.html" class="hn-begin">Let&#39;s Begin</a>
+    </div>
   </div>
 </nav>
 <div class="wrap">
@@ -74,7 +79,7 @@ footer a{color:var(--ink-muted);margin:0 12px;text-decoration:none}
     <a href="/terms">Terms</a>
     <a href="/security.html">Security</a>
   </div>
-  <p class="ddt-footer-status">&copy; 2026 Digital Double Technologies Inc · All rights reserved.<br>System live in production · Active performer pilot running · ddt-pro.com</p>
+  <p class="ddt-footer-status">&copy; 2027 Digital Double Technologies Inc · All rights reserved.<br>ddt-pro.com</p>
 </footer>
 <script>
 function ddtTheme(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);localStorage.setItem('ddt-theme',n);}

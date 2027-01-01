@@ -45,6 +45,10 @@
       "dest": "/security.html"
     },
     {
+      "src": "/begin",
+      "dest": "/begin.html"
+    },
+    {
       "src": "/",
       "dest": "/index.html"
     }

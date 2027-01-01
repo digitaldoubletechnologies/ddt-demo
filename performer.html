@@ -12,7 +12,7 @@
   <!-- /DDT -->
 <meta charset="UTF-8">
   <!-- DDT Consent Receipt Object — Identity Permission Assertion --><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DDT; For Creators</title>
+<title>DDT; For Individuals</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="ddt.css">
@@ -228,16 +228,20 @@ footer{border-top:1px solid var(--border);padding:28px 32px;display:flex;align-i
 </script>
 </head>
 <body>
-<nav>
-  <div class="nav-top">
-    <a href="index.html" class="logo">Digital Double <span>Technologies</span></a>
-    <div class="nav-r">
-      <span class="nav-tag">For Creators</span>
+<nav class="ddt-nav2">
+  <div class="ddt-bar">
+    <div class="hn-left">
+      <a href="index.html" class="ddt-nav-logo">Digital Double <span>Technologies</span></a>
+      <div class="hn-seg" aria-label="Who DDT is for"><a href="investor.html">Platforms</a><a href="performer.html" class="on" aria-current="page">Individuals</a></div>
+    </div>
+    <div class="ddt-nav-links">
+      <a href="about.html">About</a>
+      <a href="about.html#contact">Contact</a>
       <button class="tbtn ddt-theme-btn" onclick="ddtTheme()" aria-label="Toggle dark mode"></button>
-      <a href="index.html" class="back-link">Back</a>
+      <a href="begin.html" class="hn-begin">Let&#39;s Begin</a>
     </div>
   </div>
-  <div class="nav-pills">
+  <div class="ddt-subbar">
     <a href="investor.html?d=dMarket" class="dbtn" style="text-decoration:none">The Market</a>
     <a href="investor.html?d=dMandate" class="dbtn" style="text-decoration:none">The Mandate</a>
     <a href="investor.html?d=dMoment" class="dbtn" style="text-decoration:none">The Moment</a>
@@ -251,7 +255,7 @@ footer{border-top:1px solid var(--border);padding:28px 32px;display:flex;align-i
 <section class="hero">
   <div class="hero-bg"></div>
   <div style="position:relative;z-index:1;max-width:780px">
-    <p class="hero-eyebrow">For Creators</p>
+    <p class="hero-eyebrow">For Individuals</p>
     <h1 class="hero-h1">You built something real.<br>It should stay <em>yours.</em></h1>
     <p class="hero-sub">Your voice. Your face. Your likeness. These are yours. Your terms. Your rights. Checked live, wherever your identity goes. DDT is the infrastructure that makes sure your consent is always asked and your identity likeness is always yours.</p>
     <div class="promise-row">
@@ -259,13 +263,6 @@ footer{border-top:1px solid var(--border);padding:28px 32px;display:flex;align-i
       <div class="pc"><em>✓</em> Change your mind anytime</div>
       <div class="pc"><em>✓</em> Notified instantly</div>
       <div class="pc"><em>✓</em> Act on the spot</div>
-    </div>
-    <div class="hero-ips">
-      <div class="ips-pill">
-        <span class="ips-dot load" id="ipsDot"></span>
-        <span>Your permission state right now:</span>
-        <span class="ips-val" id="ipsVal">Checking</span>
-      </div>
     </div>
   </div>
 </section>
@@ -382,7 +379,7 @@ footer{border-top:1px solid var(--border);padding:28px 32px;display:flex;align-i
   <h2 class="cta-h">The AI era doesn't have to take from you.<br>It can work <em>on your terms.</em></h2>
   <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2.2vw,26px);font-weight:300;font-style:italic;color:var(--ink-soft);margin-bottom:8px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6">DDT makes sure your identity is used only with permission&#8230; wherever it goes.</p>
   <div class="cta-btns">
-    <button class="cbtn pri" onclick="sfShow()">Get early access</button>
+    <a class="cbtn pri" href="begin.html?as=individual" style="text-decoration:none">Get early access</a>
   </div>
   <p class="cta-p" style="margin-top:16px;margin-bottom:0">DDT is in active pilot with performers. Your identity deserves this infrastructure.</p>
 </section>
@@ -402,7 +399,7 @@ footer{border-top:1px solid var(--border);padding:28px 32px;display:flex;align-i
 <footer class="ddt-footer">
   <div class="ddt-footer-logo">Digital Double Technologies Inc</div>
   <div class="ddt-footer-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="about.html#contact">Contact</a><a href="#demo">Demo</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/security.html">Security</a></div>
-  <p class="ddt-footer-status">&copy; 2026 Digital Double Technologies Inc · All rights reserved.<br>System live in production · Active performer pilot running · ddt-pro.com</p>
+  <p class="ddt-footer-status">&copy; 2027 Digital Double Technologies Inc · All rights reserved.<br>ddt-pro.com</p>
 </footer>
 
 <div id="modalWrap" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:400;place-items:center;backdrop-filter:blur(4px)">
@@ -449,20 +446,6 @@ const ann = (id, h) => { const el = document.getElementById(id); if(el) el.inner
 function ddtTheme(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);localStorage.setItem('ddt-theme',n);}
 if(localStorage.getItem('ddt-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');
 
-// IPS; live endpoint with timeout fallback
-async function checkIPS() {
-  const dot = document.getElementById('ipsDot'), val = document.getElementById('ipsVal');
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 5000);
-  try {
-    const r = await fetch('https://ddt-core-production.up.railway.app/v1/ips/permission/0bd66ac7-55c9-4e04-9e8d-f2cb71460b0c', {signal: controller.signal});
-    clearTimeout(timer);
-    const d = await r.json();
-    const s = (d.state || d.permission_state || 'AUTHORIZED').toUpperCase().replace(/_/g,' ');
-    dot.className = 'ips-dot'; val.textContent = s;
-  } catch(e) { clearTimeout(timer); dot.className = 'ips-dot load'; val.textContent = 'Checking...'; val.style.color = 'var(--ink-muted)'; }
-}
-checkIPS();
 
 // Scroll fade
 new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), {threshold:.07})
@@ -477,98 +460,5 @@ function modal(i,t,b){document.getElementById('mIcon').textContent=i;document.ge
 function closeModal(){document.getElementById('modalWrap').style.display='none';}
 </script>
 
-<!-- FLOATING SIGNUP BOX -->
-<div id="ddt-signup-float" class="hidden">
-  <button class="sf-dismiss" onclick="sfDismiss()">&#x2715;</button>
-  <p class="sf-eyebrow">Early Access</p>
-  <h3 class="sf-title" id="sf-title">Protect your consent.<br><em>Join the waitlist.</em></h3>
-  <div class="sf-roles">
-    <button class="sf-role" id="sf-r-creator" onclick="sfRole('creator')">Creator</button>
-    <button class="sf-role" id="sf-r-vendor" onclick="sfRole('vendor')">Platform / Vendor</button>
-  </div>
-  <div class="sf-pitch" id="sf-pitch-creator">Your face, voice, and likeness are moving through AI pipelines right now. DDT gives you a live, revocable consent record that travels with your identity wherever it goes. Free for creators, always.</div>
-  <div class="sf-pitch" id="sf-pitch-vendor">Consent verification is becoming a legal requirement. DDT gives your platform a machine-verifiable answer before identity-derived content is used, generated, or distributed.<br><span class="sf-mandate-link" onclick="window.location.href='investor.html?d=dMandate'">&#8594; See The Mandate</span></div>
-  <div class="sf-fields" id="sf-fields">
-    <input type="text" class="sf-input" id="sf-name" placeholder="Your name">
-    <input type="email" class="sf-input" id="sf-email" placeholder="Your email address">
-    <input type="text" id="sf-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0">
-    <button class="sf-btn" id="sf-submit" onclick="sfSubmit()">Request Early Access</button>
-    <p class="sf-err" id="sf-err"></p>
-  </div>
-  <div class="sf-success" id="sf-success">You are on the list. We will be in touch when access opens.</div>
-</div>
-<button class="sf-tab" id="sf-tab" onclick="sfShow()">+ Get Early Access</button>
-
-<script>
-var _sfRole = null;
-
-function sfRole(role) {
-  _sfRole = role;
-  document.getElementById('sf-r-creator').className = 'sf-role' + (role==='creator' ? ' active-creator' : '');
-  document.getElementById('sf-r-vendor').className  = 'sf-role' + (role==='vendor'  ? ' active-vendor'  : '');
-  document.getElementById('sf-pitch-creator').className = 'sf-pitch' + (role==='creator' ? ' show' : '');
-  document.getElementById('sf-pitch-vendor').className  = 'sf-pitch' + (role==='vendor'  ? ' show' : '');
-  document.getElementById('sf-fields').className = 'sf-fields show';
-  if (role==='vendor') {
-    document.getElementById('sf-title').innerHTML = 'Become consent<br><em>compliant.</em>';
-  } else {
-    document.getElementById('sf-title').innerHTML = 'Protect your consent.<br><em>Join the waitlist.</em>';
-  }
-}
-
-function sfDismiss() {
-  document.getElementById('ddt-signup-float').classList.add('hidden');
-  document.getElementById('sf-tab').style.display = 'block';
-  sessionStorage.setItem('ddt_sf_dismissed','1');
-}
-
-function sfShow() {
-  document.getElementById('ddt-signup-float').classList.remove('hidden');
-  document.getElementById('sf-tab').style.display = 'none';
-}
-
-async function sfSubmit() {
-  var name  = (document.getElementById('sf-name').value||'').trim();
-  var email = (document.getElementById('sf-email').value||'').trim();
-  var err   = document.getElementById('sf-err');
-  var btn   = document.getElementById('sf-submit');
-  if (!_sfRole) { err.textContent='Please select Creator or Platform.'; return; }
-  if (!name)    { err.textContent='Please enter your name.'; return; }
-  if (!email || !/^[^\s@]+@[^\s@]+[.][^\s@]+$/.test(email)) { err.textContent='Please enter a valid email.'; return; }
-  err.textContent='';
-  btn.disabled=true;
-  btn.textContent='Submitting...';
-  var ok = false;
-  try {
-    var r = await fetch('/api/contact',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({kind:'waitlist',name:name,email:email,topic:(_sfRole==='vendor'?'Platform':'Creator'),page:location.pathname,website:(document.getElementById('sf-hp')||{}).value||''}),
-      signal:AbortSignal.timeout(10000)
-    });
-    ok = r.ok;
-  } catch(_){}
-  if (ok === false) {
-    err.innerHTML = 'Something went wrong. Please try again, or email <a href="mailto:jhofstad@ddt-pro.com">jhofstad@ddt-pro.com</a>.';
-    btn.disabled = false;
-    btn.textContent = 'Request Early Access';
-    return;
-  }
-  document.getElementById('sf-fields').style.display='none';
-  document.getElementById('sf-pitch-creator').style.display='none';
-  document.getElementById('sf-pitch-vendor').style.display='none';
-  document.getElementById('sf-success').classList.add('show');
-  document.getElementById('sf-title').innerHTML = 'You are on the list.';
-}
-
-// Default to the creator pitch on this creator-facing page
-sfRole('creator');
-
-setTimeout(function(){
-  if (!sessionStorage.getItem('ddt_sf_dismissed')) {
-    sfShow();
-  }
-}, 2000);
-</script>
 </body>
 </html>

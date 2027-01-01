@@ -135,6 +135,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;flex-direction:
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,95vw);background:var(--cream);z-index:500;transform:translateX(100%);transition:transform .45s cubic-bezier(.4,0,.2,1);overflow-y:auto;box-shadow:-24px 0 60px rgba(0,0,0,.18);border-left:1px solid var(--border)}
 [data-theme=dark] .drawer{background:var(--warm)}
 .drawer.open{transform:translateX(0)}
+.drawer:not(.open){box-shadow:none}
 #overlay{position:fixed;inset:0;background:rgba(26,25,21,.4);z-index:499;opacity:0;pointer-events:none;transition:opacity .4s}
 #overlay.show{opacity:1;pointer-events:auto}
 .dw-head{padding:22px 28px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--cream);z-index:2;backdrop-filter:blur(8px)}
@@ -206,19 +207,26 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;flex-direction:
 <body>
 
 <!-- NAV -->
-<nav>
-  <a href="index.html" class="logo">Digital Double <span>Technologies</span></a>
-  <div class="nav-r">
-    <a href="index.html" class="back-link">Back</a>
-    <div class="nav-divider"></div>
+<nav class="ddt-nav2">
+  <div class="ddt-bar">
+    <div class="hn-left">
+      <a href="index.html" class="ddt-nav-logo">Digital Double <span>Technologies</span></a>
+      <div class="hn-seg" aria-label="Who DDT is for"><a href="investor.html" class="on" aria-current="page">Platforms</a><a href="performer.html">Individuals</a></div>
+    </div>
+    <div class="ddt-nav-links">
+      <a href="about.html">About</a>
+      <a href="about.html#contact">Contact</a>
+      <button class="tbtn ddt-theme-btn" onclick="ddtTheme()" aria-label="Toggle dark mode"></button>
+      <a href="begin.html" class="hn-begin">Let&#39;s Begin</a>
+    </div>
+  </div>
+  <div class="ddt-subbar">
     <button class="dbtn" onclick="openDrawer('dMarket')">The Market</button>
     <button class="dbtn" onclick="openDrawer('dMandate')">The Mandate</button>
     <button class="dbtn" onclick="openDrawer('dMoment')">The Moment</button>
     <button class="dbtn" onclick="openDrawer('dEconomy')">The New Economy</button>
     <button class="dbtn" onclick="openDrawer('dDefense')">The Moat</button>
     <button class="dbtn" onclick="openDrawer('dStatus')">The Now</button>
-    <div class="nav-divider"></div>
-    <button class="tbtn ddt-theme-btn" onclick="ddtTheme()" aria-label="Toggle dark mode"></button>
   </div>
 </nav>
 
@@ -304,9 +312,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;flex-direction:
     <button class="dw-close" onclick="closeAll()">Close</button>
   </div>
   <div class="dw-body">
-    <p>A convergence arrives in June 2026: SAG-AFTRA AI negotiations resume after a pause through June 30, with synthetic performer attribution and the "tilly tax" structure unresolved. The WGA contract expires May 1 with negotiations underway. The New York Digital Replica Act and deceased performer law take effect June 9. The UK digital replicas consultation closes. The UK Creative Content Exchange begins with writing Personality Rights Rules. The EU AI Code of Practice labeling will be finalized.</p>
-    <p>These threads arrive simultaneously.</p>
-    <p>Every platform that has consent verification infrastructure in place before that moment is protected. Every platform that does not is exposed, in multiple jurisdictions, under multiple legal frameworks, at the same time.</p>
+    <p>The convergence is under way. On January 1 2027, Denmark&#39;s consent law for realistic digital imitations takes effect, large online platforms in California must detect and display provenance data, and AI developers in New York must publish summaries of the data used to train their models. The UK AI Labelling Taskforce reports in January and March. New York&#39;s Stop Deepfakes Act takes effect on June 17 2027. Across the EU, the AI Act&#39;s transparency obligations already apply, and regulated businesses must accept the EU Digital Identity Wallet by the end of 2027.</p>
+    <p>These threads arrive in the same year.</p>
+    <p>Every platform that has consent verification in place before they land has a provable answer to give. Every platform that does not faces the same question in multiple jurisdictions, under multiple legal frameworks, at the same time.</p>
 
     <div class="dw-rule"></div>
     <div class="dw-h2" style="text-align:center;margin-bottom:20px">The Convergence Window</div>
@@ -314,43 +322,37 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;flex-direction:
     <!-- BUBBLE DIAGRAM -->
     <div style="position:relative;width:100%;height:380px;overflow:hidden">
       <svg width="100%" height="380" viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg" style="font-family:'DM Sans',sans-serif">
-        <!-- Center convergence zone -->
         <circle cx="260" cy="196" r="38" fill="rgba(201,169,110,.12)" stroke="rgba(201,169,110,.4)" stroke-width="1.5" stroke-dasharray="4,3"/>
-        <text x="260" y="191" text-anchor="middle" font-size="9" font-weight="600" fill="var(--gold-deep)" letter-spacing=".04em">JUNE 2026</text>
-        <text x="260" y="205" text-anchor="middle" font-size="8" fill="var(--ink-muted)">convergence</text>
+        <text x="260" y="193" text-anchor="middle" font-size="12" font-weight="600" fill="var(--gold-deep)" letter-spacing=".04em">2027</text>
+        <text x="260" y="207" text-anchor="middle" font-size="8" fill="var(--ink-muted)">convergence</text>
 
-        <!-- Bubble: SAG-AFTRA (union, medium) -->
         <circle cx="110" cy="105" r="62" fill="rgba(123,158,135,.08)" stroke="rgba(123,158,135,.3)" stroke-width="1.2"/>
-        <text x="110" y="95" text-anchor="middle" font-size="10" font-weight="600" fill="var(--sage)">SAG-AFTRA</text>
-        <text x="110" y="109" text-anchor="middle" font-size="9" fill="var(--ink-muted)">AI negotiations</text>
-        <text x="110" y="122" text-anchor="middle" font-size="9" fill="var(--ink-muted)">resume June 30</text>
+        <text x="110" y="95" text-anchor="middle" font-size="10" font-weight="600" fill="var(--sage)">Denmark</text>
+        <text x="110" y="109" text-anchor="middle" font-size="9" fill="var(--ink-muted)">Consent law</text>
+        <text x="110" y="122" text-anchor="middle" font-size="9" fill="var(--ink-muted)">from January 1</text>
 
-        <!-- Bubble: NY Law (state, medium) -->
         <circle cx="380" cy="100" r="60" fill="rgba(192,57,43,.06)" stroke="rgba(192,57,43,.25)" stroke-width="1.2"/>
-        <text x="380" y="88" text-anchor="middle" font-size="10" font-weight="600" fill="var(--bad)">NY Digital</text>
-        <text x="380" y="101" text-anchor="middle" font-size="10" font-weight="600" fill="var(--bad)">Replica Act</text>
-        <text x="380" y="115" text-anchor="middle" font-size="9" fill="var(--ink-muted)">effective June 9</text>
+        <text x="380" y="88" text-anchor="middle" font-size="10" font-weight="600" fill="var(--bad)">New York</text>
+        <text x="380" y="101" text-anchor="middle" font-size="10" font-weight="600" fill="var(--bad)">Stop Deepfakes Act</text>
+        <text x="380" y="115" text-anchor="middle" font-size="9" fill="var(--ink-muted)">effective June 17</text>
 
-        <!-- Bubble: WGA (union, medium) -->
         <circle cx="85" cy="275" r="56" fill="rgba(201,169,110,.07)" stroke="rgba(201,169,110,.22)" stroke-width="1.2"/>
-        <text x="85" y="268" text-anchor="middle" font-size="10" font-weight="600" fill="var(--gold-deep)">WGA</text>
-        <text x="85" y="282" text-anchor="middle" font-size="9" fill="var(--ink-muted)">expires May 1</text>
+        <text x="85" y="262" text-anchor="middle" font-size="10" font-weight="600" fill="var(--gold-deep)">California</text>
+        <text x="85" y="276" text-anchor="middle" font-size="9" fill="var(--ink-muted)">Platforms display</text>
+        <text x="85" y="289" text-anchor="middle" font-size="9" fill="var(--ink-muted)">provenance, Jan 1</text>
 
-        <!-- Bubble: EU -->
         <circle cx="415" cy="278" r="82" fill="rgba(74,155,111,.06)" stroke="rgba(74,155,111,.2)" stroke-width="1.4"/>
         <text x="415" y="258" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ok)">European Union</text>
-        <text x="415" y="274" text-anchor="middle" font-size="10" fill="var(--ink-muted)">AI Act Code of Practice</text>
-        <text x="415" y="288" text-anchor="middle" font-size="10" fill="var(--ink-muted)">finalized June 2026</text>
-        <text x="415" y="302" text-anchor="middle" font-size="9" fill="var(--ink-muted)">Art. 50 enforceable Aug 2</text>
+        <text x="415" y="274" text-anchor="middle" font-size="10" fill="var(--ink-muted)">AI Act Art. 50 in force</text>
+        <text x="415" y="288" text-anchor="middle" font-size="10" fill="var(--ink-muted)">EUDI Wallet accepted</text>
+        <text x="415" y="302" text-anchor="middle" font-size="9" fill="var(--ink-muted)">by end of 2027</text>
 
-        <!-- Bubble: UK -->
         <circle cx="260" cy="318" r="72" fill="rgba(90,120,180,.07)" stroke="rgba(90,120,180,.25)" stroke-width="1.4"/>
         <text x="260" y="302" text-anchor="middle" font-size="12" font-weight="600" fill="#5A78B4">United Kingdom</text>
-        <text x="260" y="318" text-anchor="middle" font-size="10" fill="var(--ink-muted)">Replicas consultation</text>
-        <text x="260" y="332" text-anchor="middle" font-size="10" fill="var(--ink-muted)">Creative Content Exchange</text>
-        <text x="260" y="346" text-anchor="middle" font-size="9" fill="var(--ink-muted)">Personality Rights Rules</text>
+        <text x="260" y="318" text-anchor="middle" font-size="10" fill="var(--ink-muted)">AI Labelling Taskforce</text>
+        <text x="260" y="332" text-anchor="middle" font-size="10" fill="var(--ink-muted)">reports January, March</text>
+        <text x="260" y="346" text-anchor="middle" font-size="9" fill="var(--ink-muted)">Replicas consultation next</text>
 
-        <!-- Connector lines -->
         <line x1="162" y1="138" x2="230" y2="175" stroke="rgba(201,169,110,.2)" stroke-width="1" stroke-dasharray="3,3"/>
         <line x1="330" y1="135" x2="285" y2="172" stroke="rgba(201,169,110,.2)" stroke-width="1" stroke-dasharray="3,3"/>
         <line x1="136" y1="258" x2="226" y2="214" stroke="rgba(201,169,110,.2)" stroke-width="1" stroke-dasharray="3,3"/>
@@ -407,30 +409,29 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;flex-direction:
 <!-- DRAWER: Where We Are Now -->
 <div class="drawer" id="dStatus">
   <div class="dw-head">
-    <div><div class="dw-title-tag">The Now</div><div class="dw-title">Live infrastructure. <em>Active pilot.</em></div></div>
+    <div><div class="dw-title-tag">The Now</div><div class="dw-title">Pilot complete. <em>Version 1.0 next.</em></div></div>
     <button class="dw-close" onclick="closeAll()">Close</button>
   </div>
   <div class="dw-body">
-    <p>DDT is not a concept. The Identity Permission State endpoint is answering queries in production today. The three-primitive architecture is operational.</p>
+    <p>DDT is not a concept. The performer pilot is complete, and version 1.0 of the rail deploys in Q1 2027 on a post-quantum security foundation built in from the start, not added later.</p>
 
-    <div class="dw-h2">Live</div>
+    <div class="dw-h2">Done</div>
     <div class="status-grid">
-      <div class="status-row"><div class="status-dot green"></div>The IPS endpoint is live and operational</div>
-      <div class="status-row"><div class="status-dot green"></div>The Pilot is active: a live pilot with union performers is under way</div>
-      <div class="status-row"><div class="status-dot green"></div>Provisional patents filed.</div>
+      <div class="status-row"><div class="status-dot green"></div>Performer pilot completed</div>
+      <div class="status-row"><div class="status-dot green"></div>Working product first launched to users in March 2026</div>
+      <div class="status-row"><div class="status-dot green"></div>Patent portfolio assigned to the company, in active prosecution, US and international</div>
       <div class="status-row"><div class="status-dot green"></div>Delaware C-Corporation formed: Digital Double Technologies Inc</div>
-      <div class="status-row"><div class="status-dot green"></div>Technical advisors confirmed</div>
+      <div class="status-row"><div class="status-dot green"></div>Technical advisor engaged</div>
+      <div class="status-row"><div class="status-dot green"></div>CAWG Issue #259 filed</div>
+      <div class="status-row"><div class="status-dot green"></div>UK IPO AI Working Group submission delivered</div>
     </div>
 
     <div class="dw-h2">In Motion</div>
     <div class="status-grid">
-      <div class="status-row"><div class="status-dot gold"></div>CAWG Issue #259 filed and active. No competing implementation at the operational layer.</div>
-      <div class="status-row"><div class="status-dot gold"></div>C2PA namespace extension proposed: org.c2pa.digital-likeness subject consent assertion</div>
-      <div class="status-row"><div class="status-dot gold"></div>C2PA Conformance Program: Expression of Interest submitted</div>
-      <div class="status-row"><div class="status-dot gold"></div>DIF membership in progress</div>
-      <div class="status-row"><div class="status-dot gold"></div>Equity UK proposal delivered and in active conversation</div>
-      <div class="status-row"><div class="status-dot gold"></div>UK IPO AI Working Group submission delivered</div>
-      <div class="status-row"><div class="status-dot gold"></div>SAG-AFTRA AI advisory team outreach active ahead of June negotiation resumption</div>
+      <div class="status-row"><div class="status-dot gold"></div>Version 1.0 of the rail deploys in Q1 2027</div>
+      <div class="status-row"><div class="status-dot gold"></div>Post-quantum security foundation, built in from the start</div>
+      <div class="status-row"><div class="status-dot gold"></div>Policy and regulatory discussions under way in several countries</div>
+      <div class="status-row"><div class="status-dot gold"></div>Ongoing correspondence with SAG-AFTRA and Equity UK</div>
     </div>
   </div>
 </div>
@@ -592,7 +593,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;flex-direction:
 <!-- BANNER -->
 <div style="text-align:center;padding:64px 40px 0;background:var(--ink)">
   <p class="ddt-on-ink" style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2.5vw,26px);font-weight:300;font-style:italic;margin-bottom:24px">Ready to get compliant before the mandate arrives?</p>
-  <button onclick="sfShow()" class="ddt-btn-primary">Get Early Access</button>
+  <a href="begin.html?as=platform" class="ddt-btn-primary">Get Early Access</a>
 </div>
 <div class="banner fade-in">
   <h2 class="banner-h">As identity becomes data,<br>permission becomes <em>infrastructure.</em></h2>
@@ -619,7 +620,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;flex-direction:
     <a href="/terms">Terms</a>
     <a href="/security.html">Security</a>
   </div>
-  <p class="ddt-footer-status">&copy; 2026 Digital Double Technologies Inc · All rights reserved.<br>System live in production · Active performer pilot running · ddt-pro.com</p>
+  <p class="ddt-footer-status">&copy; 2027 Digital Double Technologies Inc · All rights reserved.<br>ddt-pro.com</p>
 </footer>
 
 <script>
@@ -652,95 +653,5 @@ const obs=new IntersectionObserver(entries=>{
 document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
 </script>
 
-<!-- FLOATING SIGNUP BOX -->
-<div id="ddt-signup-float" class="hidden">
-  <button class="sf-dismiss" onclick="sfDismiss()">&#x2715;</button>
-  <p class="sf-eyebrow">Early Access</p>
-  <h3 class="sf-title" id="sf-title">Protect your consent.<br><em>Join the waitlist.</em></h3>
-  <div class="sf-roles">
-    <button class="sf-role" id="sf-r-creator" onclick="sfRole('creator')">Creator</button>
-    <button class="sf-role" id="sf-r-vendor" onclick="sfRole('vendor')">Platform / Vendor</button>
-  </div>
-  <div class="sf-pitch" id="sf-pitch-creator">Your face, voice, and likeness are moving through AI pipelines right now. DDT gives you a live, revocable consent record that travels with your identity wherever it goes. Free for creators, always.</div>
-  <div class="sf-pitch" id="sf-pitch-vendor">Consent verification is becoming a legal requirement. DDT gives your platform a machine-verifiable answer before identity-derived content is used, generated, or distributed.<br><span class="sf-mandate-link" onclick="openDrawer('dMandate')">&#8594; See The Mandate</span></div>
-  <div class="sf-fields" id="sf-fields">
-    <input type="text" class="sf-input" id="sf-name" placeholder="Your name">
-    <input type="email" class="sf-input" id="sf-email" placeholder="Your email address">
-    <input type="text" id="sf-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0">
-    <button class="sf-btn" id="sf-submit" onclick="sfSubmit()">Request Early Access</button>
-    <p class="sf-err" id="sf-err"></p>
-  </div>
-  <div class="sf-success" id="sf-success">You are on the list. We will be in touch when access opens.</div>
-</div>
-<button class="sf-tab" id="sf-tab" onclick="sfShow()">+ Get Early Access</button>
-
-<script>
-var _sfRole = null;
-
-function sfRole(role) {
-  _sfRole = role;
-  document.getElementById('sf-r-creator').className = 'sf-role' + (role==='creator' ? ' active-creator' : '');
-  document.getElementById('sf-r-vendor').className  = 'sf-role' + (role==='vendor'  ? ' active-vendor'  : '');
-  document.getElementById('sf-pitch-creator').className = 'sf-pitch' + (role==='creator' ? ' show' : '');
-  document.getElementById('sf-pitch-vendor').className  = 'sf-pitch' + (role==='vendor'  ? ' show' : '');
-  document.getElementById('sf-fields').className = 'sf-fields show';
-  if (role==='vendor') {
-    document.getElementById('sf-title').innerHTML = 'Become consent<br><em>compliant.</em>';
-  } else {
-    document.getElementById('sf-title').innerHTML = 'Protect your consent.<br><em>Join the waitlist.</em>';
-  }
-}
-
-function sfDismiss() {
-  document.getElementById('ddt-signup-float').classList.add('hidden');
-  document.getElementById('sf-tab').style.display = 'block';
-  sessionStorage.setItem('ddt_sf_dismissed','1');
-}
-
-function sfShow() {
-  document.getElementById('ddt-signup-float').classList.remove('hidden');
-  document.getElementById('sf-tab').style.display = 'none';
-}
-
-async function sfSubmit() {
-  var name  = (document.getElementById('sf-name').value||'').trim();
-  var email = (document.getElementById('sf-email').value||'').trim();
-  var err   = document.getElementById('sf-err');
-  var btn   = document.getElementById('sf-submit');
-  if (!_sfRole) { err.textContent='Please select Creator or Platform.'; return; }
-  if (!name)    { err.textContent='Please enter your name.'; return; }
-  if (!email || !/^[^\s@]+@[^\s@]+[.][^\s@]+$/.test(email)) { err.textContent='Please enter a valid email.'; return; }
-  err.textContent='';
-  btn.disabled=true;
-  btn.textContent='Submitting...';
-  var ok = false;
-  try {
-    var r = await fetch('/api/contact',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({kind:'waitlist',name:name,email:email,topic:(_sfRole==='vendor'?'Platform':'Creator'),page:location.pathname,website:(document.getElementById('sf-hp')||{}).value||''}),
-      signal:AbortSignal.timeout(10000)
-    });
-    ok = r.ok;
-  } catch(_){}
-  if (ok === false) {
-    err.innerHTML = 'Something went wrong. Please try again, or email <a href="mailto:jhofstad@ddt-pro.com">jhofstad@ddt-pro.com</a>.';
-    btn.disabled = false;
-    btn.textContent = 'Request Early Access';
-    return;
-  }
-  document.getElementById('sf-fields').style.display='none';
-  document.getElementById('sf-pitch-creator').style.display='none';
-  document.getElementById('sf-pitch-vendor').style.display='none';
-  document.getElementById('sf-success').classList.add('show');
-  document.getElementById('sf-title').innerHTML = 'You are on the list.';
-}
-
-setTimeout(function(){
-  if (!sessionStorage.getItem('ddt_sf_dismissed')) {
-    sfShow();
-  }
-}, 2000);
-</script>
 </body>
 </html>

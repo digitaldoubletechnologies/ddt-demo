@@ -137,6 +137,39 @@ footer{border-top:1px solid var(--border);padding:22px 40px;display:flex;align-i
 .film-close{background:none;border:1px solid rgba(240,237,230,.4);color:#F0EDE6;border-radius:100px;padding:7px 16px;font:inherit;font-size:13px;cursor:pointer;flex-shrink:0}
 .film-close:hover,.film-close:focus-visible{border-color:#F0EDE6;outline:none}
 
+
+/* HOME 2027: hero card, case column */
+.hero2{padding:78px 24px 0}
+.hero-card{position:relative;overflow:hidden;border-radius:28px;min-height:min(78vh,760px);display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse 70% 60% at 50% 0%,#24302A 0%,#141412 70%)}
+[data-theme=dark] .hero-card{border:1px solid rgba(240,237,230,.1);background:radial-gradient(ellipse 70% 60% at 50% 0%,#2A3830 0%,#1A1A17 70%)}
+.hero-card #heroNet{position:absolute;inset:0;pointer-events:none}
+.hero-inner{position:relative;z-index:1;padding:80px 32px;max-width:980px;opacity:0;animation:fadeUp .8s .2s forwards}
+.h2-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,6.4vw,84px);line-height:1.04;color:#F0EDE6;letter-spacing:-.01em;margin-bottom:22px}
+.h2-title em{font-style:italic;color:var(--gold)}
+.h2-sub{font-size:clamp(15px,1.7vw,19px);font-weight:300;line-height:1.6;color:rgba(240,237,230,.78);max-width:620px;margin:0 auto 36px}
+.h2-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.h2-watch{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;color:#F0EDE6;background:rgba(240,237,230,.06);border:1px solid rgba(240,237,230,.35);border-radius:100px;padding:12px 24px;cursor:pointer;transition:border-color .2s,background .2s}
+.h2-watch:hover{border-color:#F0EDE6;background:rgba(240,237,230,.12)}
+.case{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:64px;max-width:1180px;margin:0 auto;padding:96px 40px 40px;align-items:start}
+.case-eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:12px}
+.case-title{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,3.4vw,44px);font-weight:300;line-height:1.1;color:var(--ink);margin-bottom:26px}
+.case-list{border-top:1px solid var(--border)}
+.case-item{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:18px 2px;border-bottom:1px solid var(--border);text-decoration:none;color:var(--ink);transition:padding .25s}
+.case-item:hover{padding-left:8px}
+.ci-t{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:400;line-height:1.2}
+.ci-d{grid-column:1;font-size:13px;font-weight:300;line-height:1.6;color:var(--ink-muted)}
+.ci-a{grid-column:2;grid-row:1/span 2;align-self:center;color:var(--ink-muted);transition:transform .2s,color .2s}
+.case-item:hover .ci-a{transform:translateX(4px);color:var(--gold)}
+.case-media{padding-top:6px;position:sticky;top:96px}
+.case-lede{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.1vw,26px);font-weight:300;line-height:1.45;color:var(--ink-soft);margin-bottom:28px}
+.case-media .films{max-width:none;margin-bottom:0}
+.close{text-align:center;padding:72px 40px 88px}
+.close-line{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,2.8vw,34px);font-weight:300;line-height:1.45;color:var(--ink-soft)}
+.close-line em{font-style:italic;color:var(--sage)}
+.close-sub{margin-top:10px;font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--ink-muted)}
+@media(max-width:900px){.case{grid-template-columns:1fr;gap:48px;padding:64px 24px 24px}.case-media{position:static}}
+@media(max-width:760px){.hero2{padding:66px 10px 0}.hero-card{border-radius:20px;min-height:70vh}.hero-inner{padding:56px 20px}}
+
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
 </style>
@@ -149,43 +182,51 @@ footer{border-top:1px solid var(--border);padding:22px 40px;display:flex;align-i
 </head>
 <body>
 
-<nav class="ddt-nav">
-  <a href="index.html" class="ddt-nav-logo">Digital Double <span>Technologies</span></a>
-  <div class="ddt-nav-links">
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="about.html#contact">Contact</a>
-    <button class="tbtn ddt-theme-btn" onclick="ddtTheme()" aria-label="Toggle dark mode"></button>
+<nav class="ddt-nav ddt-nav2">
+  <div class="ddt-bar">
+    <div class="hn-left">
+      <a href="index.html" class="ddt-nav-logo">Digital Double <span>Technologies</span></a>
+      <div class="hn-seg" aria-label="Who DDT is for"><a href="investor.html">Platforms</a><a href="performer.html">Individuals</a></div>
+    </div>
+    <div class="ddt-nav-links">
+      <a href="about.html">About</a>
+      <a href="about.html#contact">Contact</a>
+      <button class="tbtn ddt-theme-btn" onclick="ddtTheme()" aria-label="Toggle dark mode"></button>
+      <a href="begin.html" class="hn-begin">Let&#39;s Begin</a>
+    </div>
   </div>
 </nav>
 
-<section class="hero">
-  <div class="hero-bg"></div>
-  <canvas id="heroNet" aria-hidden="true"></canvas>
-
-  <p class="eyebrow">Your likeness, voice, and skills are your most valuable assets</p>
-
-  <h1 class="headline" style="animation-delay:.2s;font-size:clamp(30px,4.5vw,54px)">
-    We help creators turn their identity into an asset in the AI economy, <span style="color:var(--gold);font-style:normal;white-space:nowrap"><span style="text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.14em">on their own terms</span>.</span>
-  </h1>
-
-  <p class="tagline" style="animation-delay:.35s">A real-time system for permissioned identity.</p>
-
-  <p class="descriptor">
-    DDT enables platforms and individuals to verify, manage, and honor permission for how their identity (image, voice, ALL likeness) is used across the digital world.
-  </p>
-
-  <!-- IPS LIVE — bigger per Ailsa -->
-  <div class="ips-wrap">
-    <div class="ips-pill">
-      <span class="ips-dot loading" id="ipsDot"></span>
-      <span class="ips-state-label">Live Identity Permission State:</span>
-      <span class="ips-val" id="ipsVal">-</span>
+<section class="hero2">
+  <div class="hero-card">
+    <canvas id="heroNet" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <h1 class="h2-title">Turn Your Data into a <em>Licensable Asset</em></h1>
+      <p class="h2-sub">A real-time system to manage your digital identity in the AI economy</p>
+      <div class="h2-actions">
+        <a href="begin.html" class="ddt-btn-primary">Let&#39;s Begin</a>
+        <button type="button" class="h2-watch" data-film="paper" aria-label="Watch The Paper Trail">Watch Now</button>
+      </div>
     </div>
   </div>
-  <p class="ips-microcopy">Checked in real time before identity is used</p>
+</section>
 
-  <div class="films">
+<section class="case">
+  <div class="case-col">
+    <p class="case-eyebrow">The case for DDT</p>
+    <h2 class="case-title">Why identity needs a permission layer now</h2>
+    <div class="case-list">
+      <a class="case-item" href="investor.html?d=dMarket"><span class="ci-t">The Market</span><span class="ci-a"><svg class="ddt-icon" aria-hidden="true"><use href="icons.svg#arrow-right"></use></svg></span><span class="ci-d">Every industry that uses your likeness, voice, or skills.</span></a>
+      <a class="case-item" href="investor.html?d=dMandate"><span class="ci-t">The Mandate</span><span class="ci-a"><svg class="ddt-icon" aria-hidden="true"><use href="icons.svg#arrow-right"></use></svg></span><span class="ci-d">The laws are already arriving.</span></a>
+      <a class="case-item" href="investor.html?d=dMoment"><span class="ci-t">The Moment</span><span class="ci-a"><svg class="ddt-icon" aria-hidden="true"><use href="icons.svg#arrow-right"></use></svg></span><span class="ci-d">The window before the mandate closes.</span></a>
+      <a class="case-item" href="investor.html?d=dEconomy"><span class="ci-t">The New Economy</span><span class="ci-a"><svg class="ddt-icon" aria-hidden="true"><use href="icons.svg#arrow-right"></use></svg></span><span class="ci-d">As AI takes jobs, your individuality becomes the new currency.</span></a>
+      <a class="case-item" href="investor.html?d=dDefense"><span class="ci-t">The Moat</span><span class="ci-a"><svg class="ddt-icon" aria-hidden="true"><use href="icons.svg#arrow-right"></use></svg></span><span class="ci-d">Built from first principles.</span></a>
+      <a class="case-item" href="investor.html?d=dStatus"><span class="ci-t">The Now</span><span class="ci-a"><svg class="ddt-icon" aria-hidden="true"><use href="icons.svg#arrow-right"></use></svg></span><span class="ci-d">Where DDT stands today.</span></a>
+    </div>
+  </div>
+  <div class="case-media">
+    <p class="case-lede">DDT enables platforms and individuals to verify, manage, and honor permission for how their identity (image, voice, ALL likeness) is used across the digital world.</p>
+    <div class="films">
     <button type="button" class="film-card film-paper" data-film="paper" aria-label="Play The Paper Trail, 1 minute 51 seconds">
       <span class="film-thumb" style="background-image:url('paper-trail-poster.jpg')"><span class="film-play" aria-hidden="true"></span><span class="film-time" aria-hidden="true">1:51</span></span>
       <span class="film-meta"><span class="film-tag">The Film</span><span class="film-title">The Paper Trail</span></span>
@@ -195,45 +236,13 @@ footer{border-top:1px solid var(--border);padding:22px 40px;display:flex;align-i
       <span class="film-meta"><span class="film-tag">The Demo</span><span class="film-title">See it working</span></span>
     </button>
   </div>
-
-  <!-- PATH CARDS — bigger titles per Ailsa -->
-  <div class="paths">
-    <a href="investor.html" class="path-card investor">
-      <span class="path-tag">For Platforms and Investors</span>
-      <div class="path-title">The Identity Permission Layer</div>
-      <p class="path-desc">A system enabling trusted, permissioned use of identity across platforms. For the asset and the people inside it.</p>
-      <span class="path-arrow"><svg class="ddt-icon" aria-hidden="true"><use href="icons.svg#arrow-right"></use></svg></span>
-    </a>
-    <a href="performer.html" class="path-card creator">
-      <span class="path-tag">For Creators</span>
-      <div class="path-title">Use your identity on your terms</div>
-      <p class="path-desc">Decide how your image, voice, and likeness are used; everywhere.</p>
-      <span class="path-arrow"><svg class="ddt-icon" aria-hidden="true"><use href="icons.svg#arrow-right"></use></svg></span>
-    </a>
   </div>
-
-  <!-- HOOK — immediately below cards -->
-  <div style="margin-top:40px;opacity:0;animation:fadeUp .8s 1.1s forwards">
-    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.6vw,30px);font-weight:300;line-height:1.5;color:var(--ink-soft);margin-bottom:8px">
-      When your likeness can move anywhere,<br>
-      so should your <em style="font-style:italic;color:var(--sage)">permission.</em>
-    </p>
-    <p style="font-size:14px;font-weight:500;color:var(--sage);letter-spacing:.02em">DDT makes it possible.</p>
-  </div>
-
 </section>
 
-<!-- CREDIBILITY STRIP -->
-<div class="ddt-credibility-strip">
-  <span class="cred-item cred-sage">System live in production</span>
-  <span class="cred-sep" aria-hidden="true"></span>
-  <span class="cred-item cred-gold">Active performer pilot running</span>
-</div>
-
-<!-- THESIS — quiet, for those who know -->
-<div class="thesis">
-  <p>Provenance is not permission.</p>
-</div>
+<section class="close">
+  <p class="close-line">When your likeness can move anywhere,<br>so should your <em>permission.</em></p>
+  <p class="close-sub">Provenance is not permission.</p>
+</section>
 
 <footer class="ddt-footer">
   <div class="ddt-footer-logo">Digital Double Technologies Inc</div>
@@ -246,33 +255,13 @@ footer{border-top:1px solid var(--border);padding:22px 40px;display:flex;align-i
     <a href="/terms">Terms</a>
     <a href="/security.html">Security</a>
   </div>
-  <p class="ddt-footer-status">&copy; 2026 Digital Double Technologies Inc · All rights reserved.<br>System live in production · Active performer pilot running · ddt-pro.com</p>
+  <p class="ddt-footer-status">&copy; 2027 Digital Double Technologies Inc · All rights reserved.<br>ddt-pro.com</p>
 </footer>
 
 <script>
 function ddtTheme(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);localStorage.setItem('ddt-theme',n);}
 if(localStorage.getItem('ddt-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');
 
-async function checkIPS() {
-  const dot = document.getElementById('ipsDot');
-  const val = document.getElementById('ipsVal');
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 5000);
-  try {
-    const r = await fetch('https://ddt-core-production.up.railway.app/v1/ips/permission/0bd66ac7-55c9-4e04-9e8d-f2cb71460b0c', {signal: controller.signal});
-    clearTimeout(timer);
-    const d = await r.json();
-    const s = (d.state || d.permission_state || 'AUTHORIZED').toUpperCase().replace(/_/g,' ');
-    dot.className = 'ips-dot';
-    val.textContent = s;
-  } catch(e) {
-    clearTimeout(timer);
-    dot.className = 'ips-dot loading';
-    val.textContent = 'Checking...';
-    val.style.color = 'var(--ink-muted)';
-  }
-}
-checkIPS();
 </script>
 
 <!-- SKYLIGHT MURMURATION — hero node network -->
@@ -373,7 +362,7 @@ function step(dt,t){
 
 function draw(){
   ctx.clearRect(0,0,W,H);
-  var dark=document.documentElement.getAttribute('data-theme')==='dark';
+  var dark=true;
   var dotBase=dark?.5:.55,lineBase=dark?.3:.3,maxD=115,maxD2=maxD*maxD,i,j,n=pts.length;
   var ds=dark?sage:shade(sage,.62),dg=dark?gold:shade(gold,.66);
   var act=cursor.active&&cursor.influence>0;
@@ -444,114 +433,6 @@ new MutationObserver(function(){readColors();if(!running)draw()}).observe(docume
 })();
 </script>
 
-<div id="ddt-signup-float" class="hidden">
-  <button class="sf-dismiss" onclick="sfDismiss()">&#x2715;</button>
-  <p class="sf-eyebrow">Early Access</p>
-  <h3 class="sf-title" id="sf-title">Protect your consent.<br><em>Join the waitlist.</em></h3>
-  <div class="sf-roles">
-    <button class="sf-role" id="sf-r-creator" onclick="sfRole('creator')">Creator</button>
-    <button class="sf-role" id="sf-r-vendor" onclick="sfRole('vendor')">Platform / Vendor</button>
-  </div>
-
-  <!-- Creator pitch -->
-  <div class="sf-pitch" id="sf-pitch-creator">
-    Your face, voice, and likeness are moving through AI pipelines right now. DDT gives you a live, revocable consent record that travels with your identity wherever it goes. Free for creators, always.
-  </div>
-
-  <!-- Vendor pitch -->
-  <div class="sf-pitch" id="sf-pitch-vendor">
-    Consent verification is becoming a legal requirement. DDT gives your platform a machine-verifiable answer before identity-derived content is used, generated, or distributed.
-    <br>
-    <span class="sf-mandate-link" onclick="sfOpenMandate()">&#8594; See The Mandate</span>
-  </div>
-
-  <!-- Form fields -->
-  <div class="sf-fields" id="sf-fields">
-    <input type="text" class="sf-input" id="sf-name" placeholder="Your name">
-    <input type="email" class="sf-input" id="sf-email" placeholder="Your email address">
-    <input type="text" id="sf-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0">
-    <button class="sf-btn" id="sf-submit" onclick="sfSubmit()">Request Early Access</button>
-    <p class="sf-err" id="sf-err"></p>
-  </div>
-
-  <div class="sf-success" id="sf-success">You are on the list. We will be in touch when access opens.</div>
-</div>
-
-<button class="sf-tab" id="sf-tab" onclick="sfShow()">+ Protect Your Consent</button>
-
-<script>
-var _sfRole = null;
-
-function sfRole(role) {
-  _sfRole = role;
-  document.getElementById('sf-r-creator').className = 'sf-role' + (role==='creator' ? ' active-creator' : '');
-  document.getElementById('sf-r-vendor').className  = 'sf-role' + (role==='vendor'  ? ' active-vendor'  : '');
-  document.getElementById('sf-pitch-creator').className = 'sf-pitch' + (role==='creator' ? ' show' : '');
-  document.getElementById('sf-pitch-vendor').className  = 'sf-pitch' + (role==='vendor'  ? ' show' : '');
-  document.getElementById('sf-fields').className = 'sf-fields show';
-  if (role==='vendor') {
-    document.getElementById('sf-title').innerHTML = 'Become consent<br><em>compliant.</em>';
-  } else {
-    document.getElementById('sf-title').innerHTML = 'Protect your consent.<br><em>Join the waitlist.</em>';
-  }
-}
-
-function sfOpenMandate() {
-  window.location.href = 'investor.html?d=dMandate';
-}
-
-function sfDismiss() {
-  document.getElementById('ddt-signup-float').classList.add('hidden');
-  document.getElementById('sf-tab').style.display = 'block';
-  sessionStorage.setItem('ddt_sf_dismissed','1');
-}
-
-function sfShow() {
-  document.getElementById('ddt-signup-float').classList.remove('hidden');
-  document.getElementById('sf-tab').style.display = 'none';
-}
-
-async function sfSubmit() {
-  var name  = (document.getElementById('sf-name').value||'').trim();
-  var email = (document.getElementById('sf-email').value||'').trim();
-  var err   = document.getElementById('sf-err');
-  var btn   = document.getElementById('sf-submit');
-  if (!_sfRole) { err.textContent='Please select Creator or Platform.'; return; }
-  if (!name)    { err.textContent='Please enter your name.'; return; }
-  if (!email || !/^[^\s@]+@[^\s@]+[.][^\s@]+$/.test(email)) { err.textContent='Please enter a valid email.'; return; }
-  err.textContent='';
-  btn.disabled=true;
-  btn.textContent='Submitting...';
-  var ok = false;
-  try {
-    var r = await fetch('/api/contact',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({kind:'waitlist',name:name,email:email,topic:(_sfRole==='vendor'?'Platform':'Creator'),page:location.pathname,website:(document.getElementById('sf-hp')||{}).value||''}),
-      signal:AbortSignal.timeout(10000)
-    });
-    ok = r.ok;
-  } catch(_){}
-  if (ok === false) {
-    err.innerHTML = 'Something went wrong. Please try again, or email <a href="mailto:jhofstad@ddt-pro.com">jhofstad@ddt-pro.com</a>.';
-    btn.disabled = false;
-    btn.textContent = 'Request Early Access';
-    return;
-  }
-  document.getElementById('sf-fields').style.display='none';
-  document.getElementById('sf-pitch-creator').style.display='none';
-  document.getElementById('sf-pitch-vendor').style.display='none';
-  document.getElementById('sf-success').classList.add('show');
-  document.getElementById('sf-title').innerHTML = 'You are on the list.';
-}
-
-// Show after 2 seconds if not dismissed
-setTimeout(function(){
-  if (!sessionStorage.getItem('ddt_sf_dismissed')) {
-    sfShow();
-  }
-}, 2000);
-</script>
 <dialog class="film-dlg" id="ddtFilm" aria-labelledby="ddtFilmTitle">
   <div class="film-frame"><video id="ddtFilmVideo" controls playsinline preload="none"></video></div>
   <p class="film-note" id="ddtFilmNote" hidden></p>
